@@ -18,11 +18,11 @@ int echoLen[MAX_ECHOES] = {0};
 
 const int NUM_GUARDS = 2;
 
-int guardX[NUM_GUARDS]    = {25, 10}; // Starting columns
-int guardY[NUM_GUARDS]    = {7,  15}; // Row 7 (exit hall) & Row 15 (bottom hall)
-int guardDir[NUM_GUARDS]  = {1,  1};  // 1 = right, -1 = left
-int guardMinX[NUM_GUARDS] = {20, 5};  // Left turn point for each guard
-int guardMaxX[NUM_GUARDS] = {48, 23}; // Right turn point for each guard
+int guardX[NUM_GUARDS]    = {25, 10};
+int guardY[NUM_GUARDS]    = {7,  15};
+int guardDir[NUM_GUARDS]  = {1,  1};
+int guardMinX[NUM_GUARDS] = {20, 5};
+int guardMaxX[NUM_GUARDS] = {48, 23};
 
 const int ROWS = 20;
 const int COLS = 61;
@@ -74,7 +74,6 @@ void resetCursor() {
 }
 
 
-// 1. Check if (x, y) is inside the guard's 4-tile vision beam
 bool inAnyGuardBeam(int x, int y) {
     for (int g = 0; g < NUM_GUARDS; g++) {
         if (y != guardY[g]) continue;
@@ -91,7 +90,6 @@ bool isGuardAt(int x, int y) {
     }
     return false;
 }
-// 3. Move all guards and bounce each one inside its own range
 void moveAllGuards() {
     for (int g = 0; g < NUM_GUARDS; g++) {
         guardX[g] += guardDir[g];
@@ -101,7 +99,6 @@ void moveAllGuards() {
     }
 }
 
-// 4. Reset all guards back to their starting spots
 void resetGuards() {
     guardX[0] = 25; guardDir[0] = 1;
     guardX[1] = 10; guardDir[1] = 1;
@@ -109,9 +106,8 @@ void resetGuards() {
 
 
 
-// Save a winning score to scores.txt
 void saveScore(string playerName, int loopsUsed, int movesUsed) {
-  ofstream file("scores.txt", ios::app); // ios::app adds to the end
+  ofstream file("scores.txt", ios::app);
   if (file.is_open()) {
     file << playerName << " " << loopsUsed << " " << movesUsed << "\n";
     file.close();
@@ -119,7 +115,6 @@ void saveScore(string playerName, int loopsUsed, int movesUsed) {
 }
 
 
-// Read and display all saved scores from scores.txt
 void showLeaderboard() {
   system("cls");
   showCursor();
@@ -163,7 +158,6 @@ void showInstructions() {
 }
 
 
-// Main menu returning the player's choice (1-4)
 int showMenu() {
   system("cls");
   showCursor();
@@ -320,10 +314,10 @@ void play_game() {
     int key = getch();
     if (key == 224 || key == 0) {
       key = getch();
-      if (key == 72) nextY--; // up
-      if (key == 80) nextY++; // down
-      if (key == 75) nextX--; // left
-      if (key == 77) nextX++; // right
+      if (key == 72) nextY--;
+      if (key == 80) nextY++;
+      if (key == 75) nextX--;
+      if (key == 77) nextX++;
     } else if (key == 'r' || key == 'R') {
       rewind = true;
     } else if (key == 'q' || key == 'Q') {
@@ -358,7 +352,6 @@ void play_game() {
       grid[KEY_Y][KEY_X] = 'K';
     }
 
-    // Gate opens if YOU or ANY past Echo stands on 'P'
     bool player_on_plate = (grid[playerY][playerX] == 'P');
     bool was_gate_open = gate_open;
     gate_open = player_on_plate;

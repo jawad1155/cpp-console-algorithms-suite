@@ -32,6 +32,15 @@
 			"isBackground": true,
 			"problemMatcher": [],
 			"group": "test"
+		},
+		{
+			"label": "Record Echo Runner gameplay",
+			"type": "shell",
+			"command": "D:\\cpp-console-algorithms-suite\\ECHO_runner.exe",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "test"
 		}
 	]
 }
