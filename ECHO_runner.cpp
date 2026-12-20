@@ -192,7 +192,6 @@ void draw_frame(int playerX, int playerY, bool gate_open, bool has_key,
                 int loopNum, int moveNum) {
   resetCursor();
   setColor(11);
-  setColor(11);
   cout << "+==========================================================+\n";
   cout << "|             >>>  E C H O   R U N N E R  <<<              |\n";
   cout << "|               [ TIME-LOOP STEALTH PUZZLE ]               |\n";
