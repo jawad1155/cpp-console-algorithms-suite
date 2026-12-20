@@ -23,6 +23,15 @@
 				"isDefault": true
 			},
 			"detail": "compiler: C:\\mingw64\\bin\\g++.exe"
+		},
+		{
+			"label": "Play Echo Runner",
+			"type": "shell",
+			"command": "D:\\cpp-console-algorithms-suite\\ECHO_runner.exe",
+			"args": [],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "test"
 		}
 	]
 }

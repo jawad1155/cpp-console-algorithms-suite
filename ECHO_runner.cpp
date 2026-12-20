@@ -187,6 +187,33 @@ void setColor(int color) {
   SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), color);
 }
 
+void playRewindSound() {
+  Beep(880, 70);
+  Beep(660, 70);
+  Beep(440, 100);
+}
+
+void playKeySound() {
+  Beep(880, 90);
+  Beep(1320, 120);
+}
+
+void playGateSound() {
+  Beep(660, 70);
+  Beep(880, 90);
+}
+
+void playCaughtSound() {
+  Beep(300, 180);
+  Beep(220, 220);
+}
+
+void playVictorySound() {
+  Beep(660, 100);
+  Beep(880, 100);
+  Beep(1320, 180);
+}
+
 
 void draw_frame(int playerX, int playerY, bool gate_open, bool has_key,
                 int loopNum, int moveNum) {
@@ -315,6 +342,7 @@ void play_game() {
         echoLen[loopNum] = moveNum;
         loopNum++;
       }
+      playRewindSound();
       resetGuards();
       playerX = startX;
       playerY = startY;
@@ -324,7 +352,9 @@ void play_game() {
     }
 
     // Gate opens if YOU or ANY past Echo stands on 'P'
-    gate_open = (grid[playerY][playerX] == 'P');
+    bool player_on_plate = (grid[playerY][playerX] == 'P');
+    bool was_gate_open = gate_open;
+    gate_open = player_on_plate;
     for (int e = 0; e < loopNum; e++) {
       if (echoLen[e] == 0)
         continue;
@@ -333,9 +363,13 @@ void play_game() {
         gate_open = true;
       }
     }
+    if (!was_gate_open && gate_open) {
+      playGateSound();
+    }
 
     if (grid[playerY][playerX] == 'K') {
       has_key = true;
+      playKeySound();
       grid[playerY][playerX] = ' ';
     }
 
@@ -344,6 +378,7 @@ void play_game() {
       setColor(12);
       cout << "\n *** CAUGHT BY GUARD! REWINDING... ***\n" << flush;
       setColor(7);
+      playCaughtSound();
       Sleep(900);
       playerX = startX;
       playerY = startY;
@@ -359,6 +394,7 @@ void play_game() {
       setColor(10);
       cout << "\n *** LEVEL COMPLETE! ***\n";
       setColor(7);
+      playVictorySound();
       cout << " Enter your name (one word): ";
       string name;
       cin >> name;
