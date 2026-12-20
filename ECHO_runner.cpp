@@ -218,7 +218,7 @@ void playVictorySound() {
 void draw_frame(int playerX, int playerY, bool gate_open, bool has_key,
                 int loopNum, int moveNum) {
   resetCursor();
-  setColor(11);
+  setColor(5);
   cout << "+==========================================================+\n";
   cout << "|             >>>  E C H O   R U N N E R  <<<              |\n";
   cout << "|               [ TIME-LOOP STEALTH PUZZLE ]               |\n";
@@ -248,7 +248,7 @@ void draw_frame(int playerX, int playerY, bool gate_open, bool has_key,
           }
         }
         if (echoChar != 0) {
-          setColor(13);
+          setColor(8);
           cout << echoChar;
         } else if (grid[i][j] == '#') {
           setColor(8);
@@ -273,18 +273,25 @@ void draw_frame(int playerX, int playerY, bool gate_open, bool has_key,
     cout << "\n";
   }
 
+  setColor(5);
+  cout << "+==========================================================+\n";
+  cout << "| ";
   setColor(7);
-  cout << " LOOP: " << (loopNum + 1) << "/" << MAX_ECHOES
-       << " | MOVES: " << moveNum << "/" << MAX_MOVES << '\n';
-  cout << " KEY: ";
+  cout << "LOOP: " << (loopNum + 1) << "/" << MAX_ECHOES
+       << " | MOVES: " << moveNum << "/" << MAX_MOVES
+       << " | KEY: ";
   setColor(has_key ? 10 : 14);
   cout << (has_key ? "FOUND " : "LOCKED");
   setColor(7);
   cout << " | GATE: ";
   setColor(gate_open ? 10 : 12);
-  cout << (gate_open ? "OPEN  " : "CLOSED") << '\n';
+  cout << (gate_open ? "OPEN" : "CLOSED");
+  setColor(5);
+  cout << "     |\n";
+  cout << "| Arrow keys = MOVE | R = rewind | Q = quit                |\n";
+  cout << "+==========================================================+\n";
   setColor(7);
-  cout << " Arrow keys = MOVE | Q = quit & R = rewind\n" << flush;
+  cout << flush;
 }
 
 void play_game() {
@@ -409,6 +416,7 @@ void play_game() {
 
 int main() {
   while (true) {
+    
     int choice = showMenu();
 
     if (choice == 1) {
